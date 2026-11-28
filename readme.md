@@ -356,6 +356,11 @@ If you find this library useful, please consider [buying me a coffee ☕](https:
 
 ## History
 
+### v2.3.0 - 29 November 2026
+
+- Packages are now published to NuGet.org with Trusted Publishing (OIDC) instead of a long-lived API key
+- No library API changes
+
 ### v2.2.0 - 28 November 2026
 
 - Added support for .NET 11
