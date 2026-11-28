@@ -64,7 +64,7 @@ dotnet add package Utf8JsonAsyncStreamReader
 
 ### Requirements
 
-- .NET 8.0, .NET 9.0, or .NET 10.0
+- .NET 8.0, .NET 9.0, .NET 10.0, or .NET 11.0
 - System.IO.Pipelines (automatically included)
 
 ## Give a ⭐
@@ -355,6 +355,12 @@ These performance improvements translate directly into cost savings and improved
 If you find this library useful, please consider [buying me a coffee ☕](https://bmc.link/gragra33).
 
 ## History
+
+### v2.2.0 - 28 November 2026
+
+- Added support for .NET 11
+- Updated package dependencies to the latest versions (System.IO.Pipelines per target framework, Microsoft.IO.RecyclableMemoryStream 4.0.1, Microsoft.SourceLink.GitHub 11.0.100)
+- Replaced FluentAssertions with Shouldly in the test suite
 
 ### v2.1.0 - 19 November 2025
 

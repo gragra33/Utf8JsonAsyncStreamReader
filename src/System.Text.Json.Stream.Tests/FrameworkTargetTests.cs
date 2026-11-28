@@ -22,12 +22,12 @@ public class FrameworkTargetTests
         var reader = new JsonReader(stream);
 
         // Act & Assert - This test ensures the library works on all target frameworks
-        reader.Should().NotBeNull();
-        reader.Should().BeAssignableTo<IUtf8JsonAsyncStreamReader>();
+        reader.ShouldNotBeNull();
+        reader.ShouldBeAssignableTo<IUtf8JsonAsyncStreamReader>();
         
         // Get current framework
         var framework = global::System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription;
-        framework.Should().NotBeNullOrEmpty();
+        framework.ShouldNotBeNullOrEmpty();
         
         // Dispose properly
         ((IDisposable)reader).Dispose();
@@ -51,7 +51,7 @@ public class FrameworkTargetTests
             var result = await reader.DeserializeAsync<object>();
 
             // Assert
-            result.Should().NotBeNull();
+            result.ShouldNotBeNull();
         }
         finally
         {
@@ -84,10 +84,10 @@ public class FrameworkTargetTests
             var result = await reader.DeserializeAsync<FrameworkTestObject>();
 
             // Assert
-            result.Should().NotBeNull();
-            result!.TargetFramework.Should().Be(GetTargetFramework());
-            result.Version.Should().Be("1.2.0");
-            result.SupportedFeatures.Should().HaveCount(3);
+            result.ShouldNotBeNull();
+            result!.TargetFramework.ShouldBe(GetTargetFramework());
+            result.Version.ShouldBe("1.2.0");
+            result.SupportedFeatures.Count.ShouldBe(3);
         }
         finally
         {
@@ -102,7 +102,11 @@ public class FrameworkTargetTests
     /// <returns>A string representing the current target framework.</returns>
     private static string GetTargetFramework()
     {
-#if NET9_0
+#if NET11_0
+        return "net11.0";
+#elif NET10_0
+        return "net10.0";
+#elif NET9_0
         return "net9.0";
 #elif NET8_0
         return "net8.0";
