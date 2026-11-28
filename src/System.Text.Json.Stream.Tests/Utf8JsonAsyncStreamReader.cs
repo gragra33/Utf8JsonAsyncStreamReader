@@ -1,6 +1,5 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Stream;
-using FluentAssertions.Common;
 using UnitTests.Tests.Readers.System.Text.Json.Models;
 using JsonReader = System.Text.Json.Stream.Utf8JsonAsyncStreamReader;
 
@@ -20,7 +19,7 @@ public class Utf8JsonAsyncStreamReader
     /// <summary>
     /// Test DateTimeOffset value used across multiple tests.
     /// </summary>
-    private static readonly DateTimeOffset testDateTimeOffset = testDateTime.ToDateTimeOffset(new TimeSpan(0, 30, 0));
+    private static readonly DateTimeOffset testDateTimeOffset = new DateTimeOffset(testDateTime, new TimeSpan(0, 30, 0));
     
     /// <summary>
     /// Test Guid value used across multiple tests.
@@ -104,137 +103,137 @@ public class Utf8JsonAsyncStreamReader
         JsonReader reader = new(stream); // System.Text.Json.Utf8JsonAsyncStreamReader
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.StartObject);
+        reader.TokenType.ShouldBe(JsonTokenType.StartObject);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("IntPositive");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("IntPositive");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.Number);
-        ((int)reader.Value!).Should().Be(int.MaxValue);
-        reader.GetInt32().Should().Be(int.MaxValue);
+        reader.TokenType.ShouldBe(JsonTokenType.Number);
+        ((int)reader.Value!).ShouldBe(int.MaxValue);
+        reader.GetInt32().ShouldBe(int.MaxValue);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("IntNegative");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("IntNegative");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.Number);
-        ((int)reader.Value!).Should().Be(int.MinValue);
-        reader.GetInt32().Should().Be(int.MinValue);
+        reader.TokenType.ShouldBe(JsonTokenType.Number);
+        ((int)reader.Value!).ShouldBe(int.MinValue);
+        reader.GetInt32().ShouldBe(int.MinValue);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("LongPositive");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("LongPositive");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.Number);
-        ((long)reader.Value!).Should().Be(long.MaxValue);
-        reader.GetInt64().Should().Be(long.MaxValue);
+        reader.TokenType.ShouldBe(JsonTokenType.Number);
+        ((long)reader.Value!).ShouldBe(long.MaxValue);
+        reader.GetInt64().ShouldBe(long.MaxValue);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("LongNegative");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("LongNegative");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.Number);
-        ((long)reader.Value!).Should().Be(long.MinValue);
-        reader.GetInt64().Should().Be(long.MinValue);
+        reader.TokenType.ShouldBe(JsonTokenType.Number);
+        ((long)reader.Value!).ShouldBe(long.MinValue);
+        reader.GetInt64().ShouldBe(long.MinValue);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("ShortPositive");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("ShortPositive");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.Number);
-        ((short)reader.Value!).Should().Be(short.MaxValue);
-        reader.GetInt16().Should().Be(short.MaxValue);
+        reader.TokenType.ShouldBe(JsonTokenType.Number);
+        ((short)reader.Value!).ShouldBe(short.MaxValue);
+        reader.GetInt16().ShouldBe(short.MaxValue);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("ShortNegative");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("ShortNegative");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.Number);
-        ((short)reader.Value!).Should().Be(short.MinValue);
-        reader.GetInt16().Should().Be(short.MinValue);
+        reader.TokenType.ShouldBe(JsonTokenType.Number);
+        ((short)reader.Value!).ShouldBe(short.MinValue);
+        reader.GetInt16().ShouldBe(short.MinValue);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("FloatPositive");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("FloatPositive");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.Number);
-        float.Parse(reader.Value.ToString()!).Should().BeApproximately(float.MaxValue, 0.01F);
-        reader.GetSingle().Should().BeApproximately(float.MaxValue, 0.01F);
+        reader.TokenType.ShouldBe(JsonTokenType.Number);
+        float.Parse(reader.Value.ToString()!).ShouldBe(float.MaxValue, 0.01F);
+        reader.GetSingle().ShouldBe(float.MaxValue, 0.01F);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("FloatNegative");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("FloatNegative");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.Number);
-        float.Parse(reader.Value.ToString()!).Should().BeApproximately(float.MinValue, 0.01F);
-        reader.GetSingle().Should().BeApproximately(float.MinValue, 0.01F);
+        reader.TokenType.ShouldBe(JsonTokenType.Number);
+        float.Parse(reader.Value.ToString()!).ShouldBe(float.MinValue, 0.01F);
+        reader.GetSingle().ShouldBe(float.MinValue, 0.01F);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("DoublePositive");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("DoublePositive");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.Number);
-        double.Parse(reader.Value.ToString()!).Should().BeApproximately(double.MaxValue, 0.01D);
-        reader.GetDouble().Should().BeApproximately(double.MaxValue, 0.01D);
+        reader.TokenType.ShouldBe(JsonTokenType.Number);
+        double.Parse(reader.Value.ToString()!).ShouldBe(double.MaxValue, 0.01D);
+        reader.GetDouble().ShouldBe(double.MaxValue, 0.01D);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("DoubleNegative");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("DoubleNegative");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.Number);
-        double.Parse(reader.Value.ToString()!).Should().BeApproximately(double.MinValue, 0.01D);
-        reader.GetDouble().Should().BeApproximately(double.MinValue, 0.01D);
+        reader.TokenType.ShouldBe(JsonTokenType.Number);
+        double.Parse(reader.Value.ToString()!).ShouldBe(double.MinValue, 0.01D);
+        reader.GetDouble().ShouldBe(double.MinValue, 0.01D);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("BoolValue");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("BoolValue");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.True);
-        ((bool)reader.Value!).Should().Be(true);
-        reader.GetBoolean().Should().Be(true);
+        reader.TokenType.ShouldBe(JsonTokenType.True);
+        ((bool)reader.Value!).ShouldBe(true);
+        reader.GetBoolean().ShouldBe(true);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("StringValue");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("StringValue");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.String);
-        reader.Value!.Should().Be("this is a string");
-        reader.GetString().Should().Be("this is a string");
+        reader.TokenType.ShouldBe(JsonTokenType.String);
+        reader.Value!.ShouldBe("this is a string");
+        reader.GetString().ShouldBe("this is a string");
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("DateTimeValue");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("DateTimeValue");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.String);
-        DateTime.Parse(reader.Value.ToString()!).Should().Be(testDateTime);
-        reader.GetDateTime().Should().Be(testDateTime);
+        reader.TokenType.ShouldBe(JsonTokenType.String);
+        DateTime.Parse(reader.Value.ToString()!).ShouldBe(testDateTime);
+        reader.GetDateTime().ShouldBe(testDateTime);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("DateTimeOffsetValue");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("DateTimeOffsetValue");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.String);
-        DateTimeOffset.Parse(reader.GetString()!).Should().Be(testDateTimeOffset);
-        reader.GetDateTimeOffset().Should().Be(testDateTimeOffset);
+        reader.TokenType.ShouldBe(JsonTokenType.String);
+        DateTimeOffset.Parse(reader.GetString()!).ShouldBe(testDateTimeOffset);
+        reader.GetDateTimeOffset().ShouldBe(testDateTimeOffset);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("GuidValue");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("GuidValue");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.String);
-        reader.GetString().Should().Be(testGuid.ToString());
-        reader.Value!.Should().Be(testGuid.ToString());
-        reader.GetGuid().Should().Be(testGuid);
+        reader.TokenType.ShouldBe(JsonTokenType.String);
+        reader.GetString().ShouldBe(testGuid.ToString());
+        reader.Value!.ShouldBe(testGuid.ToString());
+        reader.GetGuid().ShouldBe(testGuid);
 
         bool readResult = await reader.ReadAsync();
-        readResult.Should().BeFalse(); // end of the json graph?
-        reader.TokenType.Should().Be(JsonTokenType.EndObject);
+        readResult.ShouldBeFalse(); // end of the json graph?
+        reader.TokenType.ShouldBe(JsonTokenType.EndObject);
 
         // trying to read past the end of the json graph
         readResult = await reader.ReadAsync();
-        readResult.Should().BeFalse();
-        reader.TokenType.Should().Be(JsonTokenType.None);
+        readResult.ShouldBeFalse();
+        reader.TokenType.ShouldBe(JsonTokenType.None);
     }
 
     /// <summary>
@@ -247,45 +246,45 @@ public class Utf8JsonAsyncStreamReader
         JsonReader reader = new(stream); // System.Text.Json.Utf8JsonAsyncStreamReader
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.StartObject);
+        reader.TokenType.ShouldBe(JsonTokenType.StartObject);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("IntPositive");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("IntPositive");
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.Number);
-        ((int)reader.Value!).Should().Be(int.MaxValue);
+        reader.TokenType.ShouldBe(JsonTokenType.Number);
+        ((int)reader.Value!).ShouldBe(int.MaxValue);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.PropertyName);
-        reader.Value.Should().Be("ListItems");
+        reader.TokenType.ShouldBe(JsonTokenType.PropertyName);
+        reader.Value.ShouldBe("ListItems");
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.StartArray);
+        reader.TokenType.ShouldBe(JsonTokenType.StartArray);
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.String);
-        reader.Value!.Should().Be("item 1");
+        reader.TokenType.ShouldBe(JsonTokenType.String);
+        reader.Value!.ShouldBe("item 1");
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.String);
-        reader.Value!.Should().Be("item 2");
+        reader.TokenType.ShouldBe(JsonTokenType.String);
+        reader.Value!.ShouldBe("item 2");
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.String);
-        reader.Value!.Should().Be("item 3");
+        reader.TokenType.ShouldBe(JsonTokenType.String);
+        reader.Value!.ShouldBe("item 3");
 
         await reader.ReadAsync();
-        reader.TokenType.Should().Be(JsonTokenType.EndArray);
+        reader.TokenType.ShouldBe(JsonTokenType.EndArray);
 
         bool readResult2 = await reader.ReadAsync();
-        readResult2.Should().BeFalse(); // end of the json graph?
-        reader.TokenType.Should().Be(JsonTokenType.EndObject);
+        readResult2.ShouldBeFalse(); // end of the json graph?
+        reader.TokenType.ShouldBe(JsonTokenType.EndObject);
 
         // trying to read past the end of the json graph
         bool readResult3 = await reader.ReadAsync();
-        readResult3.Should().BeFalse();
-        reader.TokenType.Should().Be(JsonTokenType.None);
+        readResult3.ShouldBeFalse();
+        reader.TokenType.ShouldBe(JsonTokenType.None);
     }
 
     /// <summary>
@@ -299,19 +298,19 @@ public class Utf8JsonAsyncStreamReader
 
         JsonPropertyObject? result = await reader.DeserializeAsync<JsonPropertyObject>();
 
-        result!.IntPositive.Should().Be(int.MaxValue);
-        result.IntNegative.Should().Be(int.MinValue);
-        result.LongPositive.Should().Be(long.MaxValue);
-        result.LongNegative.Should().Be(long.MinValue);
-        result.ShortPositive.Should().Be(short.MaxValue);
-        result.ShortNegative.Should().Be(short.MinValue);
-        result.FloatPositive.Should().BeApproximately(float.MaxValue, 0.01F);
-        result.FloatNegative.Should().BeApproximately(float.MinValue, 0.01F);
-        result.DoublePositive.Should().BeApproximately(double.MaxValue, 0.01F);
-        result.DoubleNegative.Should().BeApproximately(double.MinValue, 0.01F);
-        result.BoolValue.Should().Be(true);
-        result.StringValue.Should().Be("this is a string");
-        result.DateTimeValue.Should().Be(new DateTime(2022, 09, 01, 11, 12, 13));
+        result!.IntPositive.ShouldBe(int.MaxValue);
+        result.IntNegative.ShouldBe(int.MinValue);
+        result.LongPositive.ShouldBe(long.MaxValue);
+        result.LongNegative.ShouldBe(long.MinValue);
+        result.ShortPositive.ShouldBe(short.MaxValue);
+        result.ShortNegative.ShouldBe(short.MinValue);
+        result.FloatPositive.ShouldNotBeNull().ShouldBe(float.MaxValue, 0.01F);
+        result.FloatNegative.ShouldNotBeNull().ShouldBe(float.MinValue, 0.01F);
+        result.DoublePositive.ShouldNotBeNull().ShouldBe(double.MaxValue, 0.01F);
+        result.DoubleNegative.ShouldNotBeNull().ShouldBe(double.MinValue, 0.01F);
+        result.BoolValue.ShouldBe(true);
+        result.StringValue.ShouldBe("this is a string");
+        result.DateTimeValue.ShouldBe(new DateTime(2022, 09, 01, 11, 12, 13));
     }
 
     /// <summary>
@@ -328,19 +327,19 @@ public class Utf8JsonAsyncStreamReader
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase
         });
 
-        result!.IntPositive.Should().Be(int.MaxValue);
-        result.IntNegative.Should().Be(int.MinValue);
-        result.LongPositive.Should().Be(long.MaxValue);
-        result.LongNegative.Should().Be(long.MinValue);
-        result.ShortPositive.Should().Be(short.MaxValue);
-        result.ShortNegative.Should().Be(short.MinValue);
-        result.FloatPositive.Should().BeApproximately(float.MaxValue, 0.01F);
-        result.FloatNegative.Should().BeApproximately(float.MinValue, 0.01F);
-        result.DoublePositive.Should().BeApproximately(double.MaxValue, 0.01F);
-        result.DoubleNegative.Should().BeApproximately(double.MinValue, 0.01F);
-        result.BoolValue.Should().Be(true);
-        result.StringValue.Should().Be("this is a string");
-        result.DateTimeValue.Should().Be(new DateTime(2022, 09, 01, 11, 12, 13));
+        result!.IntPositive.ShouldBe(int.MaxValue);
+        result.IntNegative.ShouldBe(int.MinValue);
+        result.LongPositive.ShouldBe(long.MaxValue);
+        result.LongNegative.ShouldBe(long.MinValue);
+        result.ShortPositive.ShouldBe(short.MaxValue);
+        result.ShortNegative.ShouldBe(short.MinValue);
+        result.FloatPositive.ShouldNotBeNull().ShouldBe(float.MaxValue, 0.01F);
+        result.FloatNegative.ShouldNotBeNull().ShouldBe(float.MinValue, 0.01F);
+        result.DoublePositive.ShouldNotBeNull().ShouldBe(double.MaxValue, 0.01F);
+        result.DoubleNegative.ShouldNotBeNull().ShouldBe(double.MinValue, 0.01F);
+        result.BoolValue.ShouldBe(true);
+        result.StringValue.ShouldBe("this is a string");
+        result.DateTimeValue.ShouldBe(new DateTime(2022, 09, 01, 11, 12, 13));
     }
 
     /// <summary>
@@ -354,11 +353,11 @@ public class Utf8JsonAsyncStreamReader
 
         JsonCollectionObject? result = await reader.DeserializeAsync<JsonCollectionObject>();
 
-        result!.IntPositive.Should().Be(int.MaxValue);
+        result!.IntPositive.ShouldBe(int.MaxValue);
 
-        result.ListItems!.Count.Should().Be(3);
-        result.ListItems[0].Should().Be("item 1");
-        result.ListItems[1].Should().Be("item 2");
-        result.ListItems[2].Should().Be("item 3");
+        result.ListItems!.Count.ShouldBe(3);
+        result.ListItems[0].ShouldBe("item 1");
+        result.ListItems[1].ShouldBe("item 2");
+        result.ListItems[2].ShouldBe("item 3");
     }
 }

@@ -1,6 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Stream;
-using FluentAssertions;
+using Shouldly;
 using Xunit;
 using JsonReader = System.Text.Json.Stream.Utf8JsonAsyncStreamReader;
 
@@ -32,7 +32,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // "John"
 
         // Assert
-        reader.GetString().Should().Be("John");
+        reader.GetString().ShouldBe("John");
     }
 
     [Fact]
@@ -49,7 +49,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // null
 
         // Assert
-        reader.GetString().Should().BeNull();
+        reader.GetString().ShouldBeNull();
     }
 
     [Fact]
@@ -68,8 +68,8 @@ public class Utf8JsonHelpersTests
         int bytesWritten = reader.CopyString(new Span<byte>(buffer));
 
         // Assert
-        bytesWritten.Should().Be(5);
-        Encoding.UTF8.GetString(buffer, 0, bytesWritten).Should().Be("Hello");
+        bytesWritten.ShouldBe(5);
+        Encoding.UTF8.GetString(buffer, 0, bytesWritten).ShouldBe("Hello");
     }
 
     [Fact]
@@ -88,8 +88,8 @@ public class Utf8JsonHelpersTests
         int charsWritten = reader.CopyString(new Span<char>(buffer));
 
         // Assert
-        charsWritten.Should().Be(5);
-        new string(buffer, 0, charsWritten).Should().Be("World");
+        charsWritten.ShouldBe(5);
+        new string(buffer, 0, charsWritten).ShouldBe("World");
     }
 
     [Fact]
@@ -107,8 +107,8 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // "HelloWorld"
 
         // Assert
-        var action = () => reader.CopyString(new Span<byte>(buffer));
-        action.Should().Throw<ArgumentException>();
+        Action action = () => reader.CopyString(new Span<byte>(buffer));
+        Should.Throw<ArgumentException>(action);
     }
 
     [Fact]
@@ -126,8 +126,8 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // "HelloWorld"
 
         // Assert
-        var action = () => reader.CopyString(new Span<char>(buffer));
-        action.Should().Throw<ArgumentException>();
+        Action action = () => reader.CopyString(new Span<char>(buffer));
+        Should.Throw<ArgumentException>(action);
     }
 
     #endregion
@@ -148,7 +148,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // true
 
         // Assert
-        reader.GetBoolean().Should().Be(true);
+        reader.GetBoolean().ShouldBe(true);
     }
 
     [Fact]
@@ -165,7 +165,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // false
 
         // Assert
-        reader.GetBoolean().Should().Be(false);
+        reader.GetBoolean().ShouldBe(false);
     }
 
     #endregion
@@ -186,7 +186,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // 255
 
         // Assert
-        reader.GetByte().Should().Be(255);
+        reader.GetByte().ShouldBe((byte)255);
     }
 
     [Fact]
@@ -204,8 +204,8 @@ public class Utf8JsonHelpersTests
         bool result = reader.TryGetByte(out byte? value);
 
         // Assert
-        result.Should().BeTrue();
-        value.Should().Be(128);
+        result.ShouldBeTrue();
+        value.ShouldBe((byte?)128);
     }
 
     [Fact]
@@ -222,7 +222,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // 200
 
         // Assert
-        reader.GetUByte().Should().Be(200);
+        reader.GetUByte().ShouldBe(200u);
     }
 
     [Fact]
@@ -240,8 +240,8 @@ public class Utf8JsonHelpersTests
         bool result = reader.TryGetUByte(out uint? value);
 
         // Assert
-        result.Should().BeTrue();
-        value.Should().Be(100);
+        result.ShouldBeTrue();
+        value.ShouldBe((uint?)100);
     }
 
     [Fact]
@@ -258,7 +258,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // -50
 
         // Assert
-        reader.GetSByte().Should().Be(-50);
+        reader.GetSByte().ShouldBe((sbyte)-50);
     }
 
     [Fact]
@@ -276,8 +276,8 @@ public class Utf8JsonHelpersTests
         bool result = reader.TryGetSByte(out sbyte? value);
 
         // Assert
-        result.Should().BeTrue();
-        value.Should().Be(75);
+        result.ShouldBeTrue();
+        value.ShouldBe((sbyte?)75);
     }
 
     #endregion
@@ -298,7 +298,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // 32000
 
         // Assert
-        reader.GetInt16().Should().Be(32000);
+        reader.GetInt16().ShouldBe((short)32000);
     }
 
     [Fact]
@@ -315,7 +315,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // 2147483647
 
         // Assert
-        reader.GetInt32().Should().Be(2147483647);
+        reader.GetInt32().ShouldBe(2147483647);
     }
 
     [Fact]
@@ -332,7 +332,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // 9223372036854775807
 
         // Assert
-        reader.GetInt64().Should().Be(9223372036854775807);
+        reader.GetInt64().ShouldBe(9223372036854775807);
     }
 
     [Fact]
@@ -349,7 +349,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // 65000
 
         // Assert
-        reader.GetUInt16().Should().Be(65000);
+        reader.GetUInt16().ShouldBe(65000u);
     }
 
     [Fact]
@@ -366,7 +366,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // 4294967295
 
         // Assert
-        reader.GetUInt32().Should().Be(4294967295);
+        reader.GetUInt32().ShouldBe(4294967295);
     }
 
     [Fact]
@@ -383,7 +383,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // 18446744073709551615
 
         // Assert
-        reader.GetUInt64().Should().Be(18446744073709551615);
+        reader.GetUInt64().ShouldBe(18446744073709551615);
     }
 
     #endregion
@@ -404,7 +404,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // 123.45
 
         // Assert
-        reader.GetSingle().Should().BeApproximately(123.45f, 0.01f);
+        reader.GetSingle().ShouldBe(123.45f, 0.01f);
     }
 
     [Fact]
@@ -421,7 +421,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // 123456.789
 
         // Assert
-        reader.GetDouble().Should().BeApproximately(123456.789, 0.01);
+        reader.GetDouble().ShouldBe(123456.789, 0.01);
     }
 
     #endregion
@@ -442,7 +442,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // 12345.67
 
         // Assert
-        reader.GetDecimal().Should().Be(12345.67m);
+        reader.GetDecimal().ShouldBe(12345.67m);
     }
 
     [Fact]
@@ -460,8 +460,8 @@ public class Utf8JsonHelpersTests
         bool result = reader.TryGetDecimal(out decimal? value);
 
         // Assert
-        result.Should().BeTrue();
-        value.Should().Be(-98765.43m);
+        result.ShouldBeTrue();
+        value.ShouldBe(-98765.43m);
     }
 
     #endregion
@@ -482,7 +482,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // datetime
 
         // Assert
-        reader.GetDateTime().Should().Be(testDateTime);
+        reader.GetDateTime().ShouldBe(testDateTime);
     }
 
     [Fact]
@@ -499,7 +499,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // datetimeoffset
 
         // Assert
-        reader.GetDateTimeOffset().Should().Be(testDateTimeOffset);
+        reader.GetDateTimeOffset().ShouldBe(testDateTimeOffset);
     }
 
     #endregion
@@ -520,7 +520,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // guid
 
         // Assert
-        reader.GetGuid().Should().Be(testGuid);
+        reader.GetGuid().ShouldBe(testGuid);
     }
 
     [Fact]
@@ -538,8 +538,8 @@ public class Utf8JsonHelpersTests
         bool result = reader.TryGetGuid(out Guid? value);
 
         // Assert
-        result.Should().BeTrue();
-        value.Should().Be(testGuid);
+        result.ShouldBeTrue();
+        value.ShouldBe(testGuid);
     }
 
     #endregion
@@ -562,7 +562,7 @@ public class Utf8JsonHelpersTests
 
         // Assert
         byte[]? result = reader.GetBytesFromBase64();
-        Encoding.UTF8.GetString(result!).Should().Be("Hello");
+        Encoding.UTF8.GetString(result!).ShouldBe("Hello");
     }
 
     [Fact]
@@ -580,7 +580,7 @@ public class Utf8JsonHelpersTests
 
         // Assert
         var action = () => reader.GetBytesFromBase64();
-        action.Should().Throw<FormatException>();
+        Should.Throw<FormatException>(action);
     }
 
     [Fact]
@@ -599,8 +599,8 @@ public class Utf8JsonHelpersTests
         bool result = reader.TryGetBytesFromBase64(out byte[]? value);
 
         // Assert
-        result.Should().BeTrue();
-        Encoding.UTF8.GetString(value!).Should().Be("World");
+        result.ShouldBeTrue();
+        Encoding.UTF8.GetString(value!).ShouldBe("World");
     }
 
     [Fact]
@@ -618,8 +618,8 @@ public class Utf8JsonHelpersTests
         bool result = reader.TryGetBytesFromBase64(out byte[]? value);
 
         // Assert
-        result.Should().BeFalse();
-        value.Should().BeNull();
+        result.ShouldBeFalse();
+        value.ShouldBeNull();
     }
 
     #endregion
@@ -640,7 +640,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // "Test"
 
         // Assert
-        reader.GetValue().Should().Be("Test");
+        reader.GetValue().ShouldBe("Test");
     }
 
     [Fact]
@@ -657,7 +657,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // 42
 
         // Assert
-        reader.GetValue().Should().Be(42);
+        reader.GetValue().ShouldBe(42);
     }
 
     [Fact]
@@ -674,7 +674,7 @@ public class Utf8JsonHelpersTests
         await reader.ReadAsync(); // true
 
         // Assert
-        reader.GetValue().Should().Be(true);
+        reader.GetValue().ShouldBe(true);
     }
 
     #endregion
