@@ -11,6 +11,7 @@ jobs:
         runs-on: ubuntu-latest
         permissions:
             contents: write
+            id-token: write # OIDC token for NuGet trusted publishing
         steps:
             - uses: actions/checkout@v5
               with:
@@ -60,13 +61,48 @@ jobs:
                   else
                     echo "exists=false" >> $GITHUB_OUTPUT
                   fi
+            # Publishing is decided by what is on NuGet, not by the tag, so a run whose push
+            # failed after the tag was created can be re-run and still publish.
+            - name: Check if this version is already on NuGet
+              id: nuget_check
+              run: |
+                  VERSION="${{ steps.version.outputs.version }}"
+                  if curl -sf "https://api.nuget.org/v3-flatcontainer/utf8jsonasyncstreamreader/index.json" | grep -q "\"${VERSION,,}\""; then
+                    echo "published=true" >> $GITHUB_OUTPUT
+                    echo "Version $VERSION is already on NuGet; nothing to publish."
+                  else
+                    echo "published=false" >> $GITHUB_OUTPUT
+                  fi
             - name: Pack NuGet package
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false'
               run: |
                   dotnet pack src/System.Text.Json.Stream/System.Text.Json.Stream.csproj \
                     --no-build --configuration Release --output ./artifacts
+            - name: NuGet login (OIDC trusted publishing)
+              if: steps.nuget_check.outputs.published == 'false'
+              uses: NuGet/login@v1
+              id: login
+              with:
+                  user: ${{ secrets.NUGET_USER }}
+            # Push to NuGet.org before creating the GitHub Release, so a failed push leaves no tag behind.
+            - name: Push Utf8JsonAsyncStreamReader to NuGet.org
+              if: steps.nuget_check.outputs.published == 'false'
+              run: |
+                  dotnet nuget push \
+                    "./artifacts/Utf8JsonAsyncStreamReader.${{ steps.version.outputs.version }}.nupkg" \
+                    --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
+                    --source https://api.nuget.org/v3/index.json \
+                    --skip-duplicate
+            - name: Push Utf8JsonAsyncStreamReader symbols to NuGet.org
+              if: steps.nuget_check.outputs.published == 'false'
+              run: |
+                  dotnet nuget push \
+                    "./artifacts/Utf8JsonAsyncStreamReader.${{ steps.version.outputs.version }}.snupkg" \
+                    --api-key ${{ steps.login.outputs.NUGET_API_KEY }} \
+                    --source https://api.nuget.org/v3/index.json \
+                    --skip-duplicate
             - name: Create GitHub Release
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false' && steps.tag_check.outputs.exists == 'false'
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: |
@@ -75,19 +111,3 @@ jobs:
                     --generate-notes \
                     ./artifacts/Utf8JsonAsyncStreamReader.${{ steps.version.outputs.version }}.nupkg \
                     ./artifacts/Utf8JsonAsyncStreamReader.${{ steps.version.outputs.version }}.snupkg
-            - name: Push Utf8JsonAsyncStreamReader to NuGet.org
-              if: steps.tag_check.outputs.exists == 'false'
-              run: |
-                  dotnet nuget push \
-                    "./artifacts/Utf8JsonAsyncStreamReader.${{ steps.version.outputs.version }}.nupkg" \
-                    --api-key ${{ secrets.NUGET_API_KEY }} \
-                    --source https://api.nuget.org/v3/index.json \
-                    --skip-duplicate
-            - name: Push Utf8JsonAsyncStreamReader symbols to NuGet.org
-              if: steps.tag_check.outputs.exists == 'false'
-              run: |
-                  dotnet nuget push \
-                    "./artifacts/Utf8JsonAsyncStreamReader.${{ steps.version.outputs.version }}.snupkg" \
-                    --api-key ${{ secrets.NUGET_API_KEY }} \
-                    --source https://api.nuget.org/v3/index.json \
-                    --skip-duplicate
